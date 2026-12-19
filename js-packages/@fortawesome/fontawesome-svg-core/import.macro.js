@@ -153,12 +153,9 @@ function resolveReplacementIcon({ nodePath, babel, macroName }) {
 
   const properties = parentPath.node.arguments[0].properties || []
 
-  const namePropIndex = properties.findIndex((prop) => 'name' === prop.key.name)
+  const nameProp = findProperty(properties, 'name')
 
-  const name =
-    namePropIndex >= 0
-      ? getStringLiteralPropertyValue(t, parentPath, parentPath.node.arguments[0].properties[namePropIndex])
-      : undefined
+  const name = nameProp ? getStringLiteralPropertyValue(t, parentPath, nameProp) : undefined
 
   if (!name) {
     throw parentPath.buildCodeFrameError(
@@ -167,12 +164,9 @@ function resolveReplacementIcon({ nodePath, babel, macroName }) {
     )
   }
 
-  const stylePropIndex = properties.findIndex((prop) => 'style' === prop.key.name)
+  const styleProp = findProperty(properties, 'style')
 
-  let style =
-    stylePropIndex >= 0
-      ? getStringLiteralPropertyValue(t, parentPath, parentPath.node.arguments[0].properties[stylePropIndex])
-      : undefined
+  let style = styleProp ? getStringLiteralPropertyValue(t, parentPath, styleProp) : undefined
 
   if (style && !styles.includes(style)) {
     throw parentPath.buildCodeFrameError(
@@ -181,12 +175,9 @@ function resolveReplacementIcon({ nodePath, babel, macroName }) {
     )
   }
 
-  const familyPropIndex = properties.findIndex((prop) => 'family' === prop.key.name)
+  const familyProp = findProperty(properties, 'family')
 
-  let family =
-    familyPropIndex >= 0
-      ? getStringLiteralPropertyValue(t, parentPath, parentPath.node.arguments[0].properties[familyPropIndex])
-      : undefined
+  let family = familyProp ? getStringLiteralPropertyValue(t, parentPath, familyProp) : undefined
 
   if (family && !families.includes(family)) {
     throw parentPath.buildCodeFrameError(
@@ -236,6 +227,16 @@ function resolveReplacementIcon({ nodePath, babel, macroName }) {
     family,
     style
   }
+}
+
+// Properties may be keyed by an identifier ({ name: 'star' }) or a string
+// literal ({ 'name': 'star' }). Spread elements have no key, so they are
+// skipped rather than crashing on prop.key.name.
+function findProperty(properties, name) {
+  return properties.find((prop) => {
+    if (prop.type !== 'ObjectProperty' || prop.computed) return false
+    return prop.key.type === 'Identifier' ? prop.key.name === name : prop.key.value === name
+  })
 }
 
 function getStringLiteralPropertyValue(t, parentPath, property) {
