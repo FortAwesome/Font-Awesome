@@ -5,7 +5,7 @@ export const library: Library;
 export const parse: { transform(transformString: string): Transform, icon(parseIconString: string | { prefix: IconPrefix, iconName: IconName } | [string | IconPrefix, string | IconName]): IconLookup };
 export const config: Config;
 export function noAuto():void;
-export function findIconDefinition(iconLookup: IconLookup): IconDefinition;
+export function findIconDefinition(iconLookup: IconLookup): IconDefinition | undefined;
 export function text(content: string, params?: TextParams): Text;
 export function counter(content: string | number, params?: CounterParams): Counter;
 export function toHtml(content: any): string;
