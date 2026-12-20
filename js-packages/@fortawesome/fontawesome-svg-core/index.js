@@ -2221,7 +2221,10 @@
       }
       if (Array.isArray(_icon) && _icon.length === 2) {
         var iconName = _icon[1].indexOf('fa-') === 0 ? _icon[1].slice(3) : _icon[1];
-        var prefix = getCanonicalPrefix(_icon[0]);
+        var family = getFamilyId([_icon[0]]);
+        var prefix = getCanonicalPrefix(PREFIX_TO_LONG_STYLE[family][_icon[0]] || _icon[0], {
+          family: family
+        });
         return {
           prefix: prefix,
           iconName: byAlias(prefix, iconName) || iconName
