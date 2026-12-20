@@ -3094,7 +3094,7 @@ var Layers = {
           return [{
             tag: 'span',
             attributes: {
-              class: ["".concat(config.cssPrefix, "-layers")].concat(_toConsumableArray(classes)).join(' ')
+              class: ["".concat(config.cssPrefix, "-layers")].concat(classes).join(' ')
             },
             children: children
           }];
@@ -3131,7 +3131,7 @@ var LayersCounter = {
             extra: {
               attributes: attributes,
               styles: styles,
-              classes: ["".concat(config.cssPrefix, "-layers-counter")].concat(_toConsumableArray(classes))
+              classes: ["".concat(config.cssPrefix, "-layers-counter")].concat(classes)
             }
           });
         });
@@ -3167,7 +3167,7 @@ var LayersText = {
             extra: {
               attributes: attributes,
               styles: styles,
-              classes: ["".concat(config.cssPrefix, "-layers-text")].concat(_toConsumableArray(classes))
+              classes: ["".concat(config.cssPrefix, "-layers-text")].concat(classes)
             }
           });
         });
