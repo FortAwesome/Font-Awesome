@@ -1991,7 +1991,7 @@ function applyShimAndAlias(skipLookups, givenPrefix, canonical) {
   };
 }
 var newCanonicalFamilies = xl.filter(function (familyId) {
-  return familyId !== u || familyId !== l;
+  return familyId !== u && familyId !== l;
 });
 var newCanonicalStyles = Object.keys(da).filter(function (key) {
   return key !== u;
