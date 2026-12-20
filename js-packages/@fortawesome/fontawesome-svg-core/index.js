@@ -2231,10 +2231,12 @@
         var canonicalIcon = getCanonicalIcon(_icon.split(' '), {
           skipLookups: true
         });
-        return {
-          prefix: canonicalIcon.prefix || getDefaultUsablePrefix(),
-          iconName: byAlias(canonicalIcon.prefix, canonicalIcon.iconName) || canonicalIcon.iconName
-        };
+        if (canonicalIcon.iconName) {
+          return {
+            prefix: canonicalIcon.prefix || getDefaultUsablePrefix(),
+            iconName: byAlias(canonicalIcon.prefix, canonicalIcon.iconName) || canonicalIcon.iconName
+          };
+        }
       }
       if (typeof _icon === 'string') {
         var _prefix = getDefaultUsablePrefix();
