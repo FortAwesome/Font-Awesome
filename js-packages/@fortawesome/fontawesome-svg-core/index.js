@@ -2786,7 +2786,7 @@
 
   function attributesParser (node) {
     var extraAttributes = toArray(node.attributes).reduce(function (acc, attr) {
-      if (acc.name !== 'class' && acc.name !== 'style') {
+      if (attr.name !== 'class' && attr.name !== 'style') {
         acc[attr.name] = attr.value;
       }
       return acc;
