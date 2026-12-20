@@ -2342,6 +2342,8 @@ function makeInlineSvgAbstract(params) {
     transform = params.transform,
     symbol = params.symbol,
     maskId = params.maskId,
+    title = params.title,
+    titleId = params.titleId,
     extra = params.extra,
     _params$watchable = params.watchable,
     watchable = _params$watchable === void 0 ? false : _params$watchable;
@@ -2363,7 +2365,18 @@ function makeInlineSvgAbstract(params) {
       'viewBox': "0 0 ".concat(width, " ").concat(height)
     })
   };
-  if (!isLabeled(extra.attributes) && !extra.attributes['aria-hidden']) {
+  if (title) {
+    content.attributes['aria-labelledby'] = content.attributes['aria-labelledby'] || "".concat(config.replacementClass, "-title-").concat(titleId || nextUniqueId());
+    content.children.push({
+      tag: 'title',
+      attributes: {
+        id: content.attributes['aria-labelledby']
+      },
+      children: [title]
+    });
+    delete content.attributes.title;
+  }
+  if (!title && !isLabeled(extra.attributes) && !extra.attributes['aria-hidden']) {
     content.attributes['aria-hidden'] = 'true';
   }
   if (watchable) {
@@ -2946,6 +2959,8 @@ var render = function render(iconDefinition) {
     mask = _params$mask === void 0 ? null : _params$mask,
     _params$maskId = params.maskId,
     maskId = _params$maskId === void 0 ? null : _params$maskId,
+    title = params.title,
+    titleId = params.titleId,
     _params$classes = params.classes,
     classes = _params$classes === void 0 ? [] : _params$classes,
     _params$attributes = params.attributes,
@@ -2978,6 +2993,8 @@ var render = function render(iconDefinition) {
       transform: _objectSpread2(_objectSpread2({}, meaninglessTransform), transform),
       symbol: symbol,
       maskId: maskId,
+      title: title,
+      titleId: titleId,
       extra: {
         attributes: attributes,
         styles: styles,
