@@ -1969,9 +1969,10 @@ function getCanonicalIcon(values) {
     givenPrefix = cls;
     return !dl.includes(cls);
   });
-  var _faStyles = _slicedToArray(faStyles, 1),
-    _faStyles$ = _faStyles[0],
-    styleFromValues = _faStyles$ === void 0 ? null : _faStyles$;
+  var explicitFaStyle = faStyles.find(function (cls) {
+    return cls !== 'fa';
+  });
+  var styleFromValues = explicitFaStyle || faStyles[0] || null;
   var family = getFamilyId(faStyleOrFamilyClasses);
   var canonical = _objectSpread2(_objectSpread2({}, moveNonFaClassesToRest(nonStyleOrFamilyClasses)), {}, {
     prefix: getCanonicalPrefix(styleFromValues, {
