@@ -2161,14 +2161,16 @@ function callProvided() {
 }
 
 function findIconDefinition(iconLookup) {
-  if (iconLookup.prefix === 'fa') {
-    iconLookup.prefix = 'fas';
-  }
   var iconName = iconLookup.iconName;
-  var prefix = iconLookup.prefix || getDefaultUsablePrefix();
   if (!iconName) return;
-  iconName = byAlias(prefix, iconName) || iconName;
-  return iconFromMapping(library.definitions, prefix, iconName) || iconFromMapping(namespace.styles, prefix, iconName);
+  var givenPrefix = iconLookup.prefix === 'fa' ? 'fas' : iconLookup.prefix;
+  var prefixes = givenPrefix ? [givenPrefix] : [getDefaultUsablePrefix()].concat(Object.keys(namespace.styles), Object.keys(library.definitions));
+  for (var i = 0; i < prefixes.length; i++) {
+    var prefix = prefixes[i];
+    var resolvedName = byAlias(prefix, iconName) || iconName;
+    var found = iconFromMapping(library.definitions, prefix, resolvedName) || iconFromMapping(namespace.styles, prefix, resolvedName);
+    if (found) return found;
+  }
 }
 var library = new Library();
 var noAuto = function noAuto() {
