@@ -1940,16 +1940,17 @@
     });
   }
   var _faCombinedClasses = ha.concat(at);
+  function isStyleOrFamilyClass(cls) {
+    return _faCombinedClasses.includes(cls) || cls in styles;
+  }
   function getCanonicalIcon(values) {
     var params = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
     var _params$skipLookups = params.skipLookups,
       skipLookups = _params$skipLookups === void 0 ? false : _params$skipLookups;
     var givenPrefix = null;
-    var faStyleOrFamilyClasses = sortedUniqueValues(values.filter(function (cls) {
-      return _faCombinedClasses.includes(cls);
-    }));
+    var faStyleOrFamilyClasses = sortedUniqueValues(values.filter(isStyleOrFamilyClass));
     var nonStyleOrFamilyClasses = sortedUniqueValues(values.filter(function (cls) {
-      return !_faCombinedClasses.includes(cls);
+      return !isStyleOrFamilyClass(cls);
     }));
     var faStyles = faStyleOrFamilyClasses.filter(function (cls) {
       givenPrefix = cls;
