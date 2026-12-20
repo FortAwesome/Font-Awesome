@@ -119,6 +119,7 @@ export interface DOM {
   css(): string;
   insertCss(): string;
   watch(): void;
+  unwatch(): void;
 }
 type IconDefinitionOrPack = IconDefinition | IconPack;
 export interface Library {
